@@ -221,7 +221,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `images.Salle de bains` | string[] |  |
 | `address` | string[] |  |
 | `updated` | string |  |
-| `currency` | object |  |
+| `currency` | null |  |
 | `features` | object |  |
 | `features.Immeuble` | string[] |  |
 | `features.Équipement` | string[] |  |
