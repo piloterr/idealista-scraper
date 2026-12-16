@@ -16,9 +16,9 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Idealista Property API](#idealista-property-api) | `/v2/idealista/property` | 3 | Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. |
-| [Idealista Provinces API](#idealista-provinces-api) | `/v2/idealista/provinces` | 3 | List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. |
-| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 3 | Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from `/v2/idealista/provinces` (`results[].url`) as `query`. Madrid is `https |
+| [Idealista Property API](#idealista-property-api) | `/v2/idealista/property` | 300 | Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. |
+| [Idealista Provinces API](#idealista-provinces-api) | `/v2/idealista/provinces` | 300 | List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. |
+| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 300 | Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from `/v2/idealista/provinces` (`results[].url`) as `query`. Madrid is `https |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data.
 
-`GET | POST https://api.piloterr.com/v2/idealista/property` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/idealista/property` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -236,7 +236,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia.
 
-`GET | POST https://api.piloterr.com/v2/idealista/provinces` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/idealista/provinces` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -336,7 +336,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from `/v2/idealista/provinces` (`results[].url`) as `query`. Madrid is `https://www.idealista.com/venta-viviendas/madrid-provincia/`.
 
-`GET | POST https://api.piloterr.com/v2/idealista/search` · **3 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/idealista/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -531,7 +531,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/idealista/property` **3**, `/v2/idealista/provinces` **3**, `/v2/idealista/search` **3**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/idealista/property` **300**, `/v2/idealista/provinces` **300**, `/v2/idealista/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Idealista API return?
 
