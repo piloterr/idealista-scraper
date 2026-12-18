@@ -10,7 +10,7 @@ The **Piloterr Idealista Scraper API** lets you extract public data from Idealis
 
 - **Idealista Property API** — Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data.
 - **Idealista Provinces API** — List the 50 Spanish provinces Idealista shows for homes for sale.
-- **Idealista Search API** — Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination.
+- **Idealista Search API** — Idealista search API: extract property listings from an Idealista search URL, with price, details, photo, agency info, parking flag and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
@@ -18,7 +18,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 |---|---|---|---|
 | [Idealista Property API](#idealista-property-api) | `/v2/idealista/property` | 300 | Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. |
 | [Idealista Provinces API](#idealista-provinces-api) | `/v2/idealista/provinces` | 300 | List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. |
-| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 300 | Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from `/v2/idealista/provinces` (`results[].url`) as `query`. Madrid is `https |
+| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 300 | Idealista search API |
 
 ## Table of contents
 
@@ -334,7 +334,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Idealista Search API
 
-Search Idealista listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. Pass a province URL from `/v2/idealista/provinces` (`results[].url`) as `query`. Madrid is `https://www.idealista.com/venta-viviendas/madrid-provincia/`.
+Idealista search API: extract property listings from an Idealista search URL, with price, details, photo, agency info, parking flag and pagination.
 
 `GET | POST https://api.piloterr.com/v2/idealista/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
