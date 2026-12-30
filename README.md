@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Idealista Scraper API by Piloterr – scrape Idealista data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealista-scraper"><img src="images/banner.png" alt="Idealista Scraper API by Piloterr – scrape Idealista data as JSON" width="100%"></a>
 </p>
 
 # Idealista Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Idealista Scraper API** lets you extract public data from Idealista as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Idealista Property API** — Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data.
-- **Idealista Provinces API** — List the 50 Spanish provinces Idealista shows for homes for sale.
-- **Idealista Search API** — Idealista search API: extract property listings from an Idealista search URL, with price, details, photo, agency info, parking flag and pagination.
+- **Idealista Property API** — Read one Idealista property page from its URL: price, address, features, energy rating, photos by room and agency, for market research.
+- **Idealista Provinces API** — List the Spanish provinces shown on Idealista, with region, number of homes for sale and search URL, to start property searches area by area.
+- **Idealista Search API** — Get the listings of an Idealista search URL with price, size, photo, agency and pagination, to monitor property markets page by page.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Idealista Property API](#idealista-property-api) | `/v2/idealista/property` | 300 | Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data. |
-| [Idealista Provinces API](#idealista-provinces-api) | `/v2/idealista/provinces` | 300 | List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia. |
-| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 300 | Idealista search API |
+| [Idealista Property API](#idealista-property-api) | `/v2/idealista/property` | 300 | Read one Idealista property page from its URL |
+| [Idealista Provinces API](#idealista-provinces-api) | `/v2/idealista/provinces` | 300 | List the Spanish provinces shown on Idealista, with region, number of homes for sale and search URL, to start property searches area by area. |
+| [Idealista Search API](#idealista-search-api) | `/v2/idealista/search` | 300 | Get the listings of an Idealista search URL with price, size, photo, agency and pagination, to monitor property markets page by page. |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Idealista Property API
 
-Extract full property details from an Idealista listing URL, including price, specs, photos by room, features, energy rating, and advertiser data.
+Read one Idealista property page from its URL: price, address, features, energy rating, photos by room and agency, for market research.
 
 `GET | POST https://api.piloterr.com/v2/idealista/property` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,7 +58,7 @@ Extract full property details from an Idealista listing URL, including price, sp
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Idealista property detail URL. |
+| `query` | string | ✅ | URL of one Idealista listing, containing /inmueble/ or /obra-nueva/ followed by a number. Use a link value returned by Idealista Search. |
 
 ### Python example
 
@@ -91,11 +91,9 @@ type IdealistaProperty = {
   title?: string;
   units?: unknown[];
   images?: {
-    Photo?: string[];
     Salon?: string[];
     Chambre?: string[];
     Cuisine?: string[];
-    "Salle de bains"?: string[];
   };
   address?: string[];
   updated?: string;
@@ -155,23 +153,15 @@ Example response from the API reference, abridged — real values depend on the 
   "title": "Appartement à vendre - Calle de Guzmán el Bueno",
   "units": [],
   "images": {
-    "Photo": [
-      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/ef/d3/38/1437388712.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/f9/a7/7c/1437388648.jpg"
-    ],
     "Salon": [
       "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/e7/b4/e6/1437388651.jpg",
       "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/d8/27/78/1437388731.jpg"
     ],
     "Chambre": [
-      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/4d/a4/f9/1437388711.jpg",
-      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/32/0c/c6/1437388713.jpg"
+      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/4d/a4/f9/1437388711.jpg"
     ],
     "Cuisine": [
       "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/ff/c9/ed/1437388730.jpg"
-    ],
-    "Salle de bains": [
-      "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/10/6f/0b/1437388710.jpg"
     ]
   },
   "address": [
@@ -208,33 +198,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `plans` | string[] |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `units` | any[] |  |
-| `images` | object |  |
-| `images.Photo` | string[] |  |
+| `url` | string | Listing URL that was read. |
+| `plans` | string[] | Floor plan image URLs. |
+| `price` | integer | Asking price or rent, as a whole number. |
+| `title` | string | Headline of the listing. |
+| `units` | any[] | Homes of a new development: type, price, link and details. Empty for a single home. |
+| `images` | object | Photo URLs grouped by room label. |
 | `images.Salon` | string[] |  |
 | `images.Chambre` | string[] |  |
 | `images.Cuisine` | string[] |  |
-| `images.Salle de bains` | string[] |  |
-| `address` | string[] |  |
-| `updated` | string |  |
-| `currency` | null |  |
-| `features` | object |  |
+| `address` | string[] | Address lines from street to city. |
+| `updated` | string | Last update line as displayed on the page. |
+| `currency` | null | Currency symbol read next to the price; can be null. |
+| `features` | object | Feature lists keyed by the headings of the page, including energy grades. |
 | `features.Immeuble` | string[] |  |
 | `features.Équipement` | string[] |  |
 | `features.Caractéristiques` | string[] |  |
 | `features.Diagnostic de performance énergétique` | object |  |
-| `location` | string |  |
-| `description` | string |  |
-| `advertiser_url` | string |  |
-| `advertiser_name` | string |  |
+| `location` | string | District and city shown under the headline. |
+| `description` | string | Text written by the advertiser, with line breaks. |
+| `advertiser_url` | string | Idealista profile page of the advertiser. |
+| `advertiser_name` | string | Name of the agency or developer behind the ad. |
 
 ## Idealista Provinces API
 
-List the 50 Spanish provinces Idealista shows for homes for sale. Each row includes the sale search URL to pass as query to Idealista Search. Madrid is madrid-provincia.
+List the Spanish provinces shown on Idealista, with region, number of homes for sale and search URL, to start property searches area by area.
 
 `GET | POST https://api.piloterr.com/v2/idealista/provinces` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -325,7 +313,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | One entry per province: slug, name, sale search url, region and listing_count when shown. |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].slug` | string |  |
@@ -334,7 +322,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Idealista Search API
 
-Idealista search API: extract property listings from an Idealista search URL, with price, details, photo, agency info, parking flag and pagination.
+Get the listings of an Idealista search URL with price, size, photo, agency and pagination, to monitor property markets page by page.
 
 `GET | POST https://api.piloterr.com/v2/idealista/search` · **300 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -342,7 +330,7 @@ Idealista search API: extract property listings from an Idealista search URL, wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Idealista search results URL. |
+| `query` | string | ✅ | URL of an Idealista search results page, including filters and page number. A url returned by Idealista Provinces also works. |
 
 ### Python example
 
@@ -471,7 +459,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: title, link, picture, price, currency, parking_included, details, description, listing_company and listing_company_url. |
 | `results[].link` | string |  |
 | `results[].price` | integer |  |
 | `results[].title` | string |  |
@@ -482,7 +470,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].listing_company` | string |  |
 | `results[].parking_included` | boolean |  |
 | `results[].listing_company_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | current, next, other_pages, total_pages and has_next_page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | integer[] |  |
@@ -516,7 +504,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Idealista plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Idealista plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -532,7 +520,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/idealista/property` **300**, `/v2/idealista/provinces` **300**, `/v2/idealista/search` **300**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/idealista/property` **300**, `/v2/idealista/provinces` **300**, `/v2/idealista/search` **300**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper) for plans.
 
 ### What data does the Idealista API return?
 
@@ -571,20 +559,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idealista-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealista-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idealista-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Idealista is a trademark of its respective owner. This repository is not affiliated with or endorsed by Idealista. Examples are released under the MIT license.</sub>
